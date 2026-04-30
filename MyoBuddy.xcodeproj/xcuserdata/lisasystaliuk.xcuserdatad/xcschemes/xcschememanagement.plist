@@ -9,6 +9,29 @@
 			<key>orderHint</key>
 			<integer>0</integer>
 		</dict>
+		<key>MyoBuddyWidgetExtension.xcscheme_^#shared#^_</key>
+		<dict>
+			<key>orderHint</key>
+			<integer>1</integer>
+		</dict>
+	</dict>
+	<key>SuppressBuildableAutocreation</key>
+	<dict>
+		<key>A42E0F572FA1A9B600CC2311</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>A42E0F642FA1A9B900CC2311</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
+		<key>A42E0F6E2FA1A9B900CC2311</key>
+		<dict>
+			<key>primary</key>
+			<true/>
+		</dict>
 	</dict>
 </dict>
 </plist>

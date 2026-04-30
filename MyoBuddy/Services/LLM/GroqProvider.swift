@@ -15,9 +15,6 @@ nonisolated struct GroqProvider: LLMProvider {
         session: URLSession = .shared,
         backoff: [Duration] = GroqProvider.defaultBackoff
     ) throws {
-        // Reject empty AND unexpanded `$(...)` placeholder — the latter happens
-        // when Secrets.xcconfig is missing entirely, so the build setting never
-        // resolved.
         guard !apiKey.isEmpty, !apiKey.contains("$(") else {
             throw LLMError.missingAPIKey
         }
@@ -45,7 +42,7 @@ nonisolated struct GroqProvider: LLMProvider {
         return AsyncThrowingStream { continuation in
             let task = Task {
                 do {
-                    try await stream(request: request, into: continuation)
+                    try await self.stream(request: request, into: continuation)
                     continuation.finish()
                 } catch is CancellationError {
                     continuation.finish()
@@ -63,7 +60,6 @@ nonisolated struct GroqProvider: LLMProvider {
     ) async throws {
         let (bytes, response) = try await sendWithRetry(request: request)
         try Self.validate(response: response)
-
         for try await line in bytes.lines {
             try Task.checkCancellation()
             guard let chunk = try Self.parseSSELine(line) else { continue }
